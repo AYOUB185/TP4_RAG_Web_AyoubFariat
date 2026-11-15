@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core" xmlns:p="http://primefaces.org/ui">
+<h:head>
+    <title>Chat RAG - TP4</title>
+    <h:outputStylesheet name="css/mycsslayout.css"/>
+    <h:outputScript name="js/script.js" target="head"/>
+</h:head>
+<h:body>
+    <h2>Assistant IA avec RAG - TP4</h2>
+    <p>Sources : support RAG et guide de gestion de projet. Le routage et la compression de question sont activés.</p>
+    <h:messages errorStyle="color:red" showDetail="true"/>
+    <h:form id="form">
+        <h:panelGrid columns="2" columnClasses="left,right">
+            <h:panelGrid columns="1" id="panelgauche">
+                <h:outputLabel for="role" value="Rôle de l'assistant :"/>
+                <p:selectOneMenu id="role" value="#{bb.roleSysteme}" editable="true"><f:selectItems value="#{bb.rolesSysteme}"/></p:selectOneMenu>
+                <h:commandButton value="Nouveau chat" action="#{bb.nouveauChat}"/>
+                <h:outputText value="Question :"/>
+                <h:inputTextarea id="question" value="#{bb.question}" rows="5" cols="52"/>
+                <h:commandButton value="Envoyer la question" action="#{bb.envoyer}"/>
+                <h:outputText value="Réponse :"/>
+                <h:inputTextarea id="reponse" value="#{bb.reponse}" rows="12" cols="52" readonly="true"/>
+            </h:panelGrid>
+            <h:panelGrid columns="1" id="paneldroit">
+                <h:outputText value="Conversation :"/>
+                <h:inputTextarea id="conversation" value="#{bb.conversation}" rows="28" cols="52" readonly="true"/>
+            </h:panelGrid>
+        </h:panelGrid>
+    </h:form>
+</h:body>
+</html>
